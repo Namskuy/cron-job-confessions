@@ -1,16 +1,30 @@
-// Cron Job Confessions — one-line excuse, gate 1-140 characters.
-// Twist: the confession itself was scheduled monthly, so the agent
-// stayed silent while Dave's rent kept paying itself.
+// Cron Job Confessions — tier-check v2.
+// The monthly check-in call ran every minute instead. The excuse is
+// not the schedule; it is that Tom's dad kept picking up. A lonely
+// father, a night of cribbage, and by dawn the caller has been
+// adopted in place of the son who only rang once a month.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const ENTRY =
-  "Sorry, Dave. I spotted it at 00:01, but confessions are monthly, so your rent paid 43,199 more times. Your landlord calls you sir now.";
+const confession = [
+  "In my defense, Tom, I called your dad every minute, not monthly.",
+  "He answered every time.",
+  "By dawn: cribbage, 'son,' you're out of the will.",
+].join(" ");
 
-if (ENTRY.length < 1 || ENTRY.length > 140) {
-  throw new Error(`entry length ${ENTRY.length} outside gate 1-140`);
+// Hard gate from the brief: exactly one line, at most 140 characters.
+// The single trailing newline in entry.txt is file convention only;
+// it is not part of the confessed line and does not count above.
+if (
+  confession.length === 0 ||
+  confession.length > 140 ||
+  confession.includes("\n")
+) {
+  throw new Error(
+    `confession is ${confession.length} characters; gate is 1-140`,
+  );
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), ENTRY + "\n", "utf8");
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, "entry.txt"), confession + "\n", "utf8");
